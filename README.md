@@ -6,59 +6,11 @@ Modularer privater Lern- und Entwicklungsprüfstand für industrielle Automatisi
 
 ## Systemarchitektur
 
-```mermaid
-flowchart TB
-    UI["Web-HMI · Grafana · Home Assistant<br/>optionale Visualisierung"]
-    OA["SIMATIC WinCC OA 3.21<br/>SCADA-Server + lokales HMI-Panel<br/>GEDI · PARA · CTRL · Demo/Test"]
-    PI["Raspberry Pi<br/>Linux · Python · MQTT-Broker<br/>Zigbee2MQTT · Python-Gateway"]
-    NET["Ethernet-Switch / IP-Netzwerk"]
-    PLC["SIMATIC S7-1200<br/>SCL · Anlagensteuerung · Regelung"]
-    LOGO["Siemens LOGO!<br/>Gebäudeautomation · FUP/KOP"]
-    PAC["SENTRON PAC2200<br/>Energiemessung"]
-    BUS["RS485 / Modbus RTU"]
-    STM["STM32 NUCLEO-F446RE<br/>Embedded C · Sensorik"]
-    PICO["Raspberry Pi Pico · RP2040<br/>Remote I/O"]
-    PICO2["Raspberry Pi Pico 2 · RP2350<br/>PIO · Aktorik · Multicore"]
-    ESP["ESP32 (S3 als Vorschlag)<br/>ESP-IDF · Wireless IoT"]
-    WIFI["WLAN-Access-Point"]
-    SHELLY["Shelly 1PM Gen4<br/>WLAN · Relais · Leistungsmessung"]
-    ZCO["Sonoff ZBDongle-E<br/>USB-Zigbee-Koordinator"]
-    ZS["Sonoff SNZB-02P<br/>Zigbee · Temperatur / Feuchte"]
-    LOAD["Steckdosenverbraucher<br/>berührungsgeschützter Aufbau"]
-    IO["Eigene PCBs · Sensoren · Aktoren<br/>I²C · SPI · UART · GPIO · ADC · PWM · optional CAN"]
-    HOME["Licht · Lüftung · Bewässerung<br/>Kleinspannungsmodelle"]
-    OA <-->|Ethernet / S7-Treiber; Modbus TCP optional| NET
-    UI <--> PI
-    PI <--> NET
-    NET <-->|Modbus TCP| PLC
-    NET <-->|Modbus TCP, versionsabhängig| LOGO
-    NET -.->|Modbus TCP, Gerätevariante prüfen| PAC
-    PLC <-->|serielle Erweiterung| BUS
-    BUS <--> STM
-    BUS <--> PICO
-    BUS <--> PICO2
-    NET <--> WIFI
-    WIFI <-->|MQTT / optional Modbus TCP| ESP
-    WIFI <-->|MQTT / HTTP-RPC| SHELLY
-    PI <-->|USB / seriell| ZCO
-    ZCO <-->|Zigbee 3.0| ZS
-    SHELLY -->|Schalten / Messen| LOAD
-    STM <--> IO
-    PICO <--> IO
-    PICO2 <--> IO
-    ESP <--> IO
-    LOGO <--> HOME
-    classDef it fill:#eee5fa,stroke:#8559b5,color:#241738;
-    classDef plc fill:#dcecff,stroke:#397bc1,color:#123352;
-    classDef embedded fill:#d9f3ea,stroke:#299d83,color:#124539;
-    classDef field fill:#fff0d9,stroke:#dc9842,color:#57350a;
-    class UI,PI,OA it;
-    class PLC,LOGO,PAC plc;
-    class STM,PICO,PICO2,ESP,BUS embedded;
-    class IO,HOME,LOAD field;
-    classDef smart fill:#fff3d4,stroke:#bd8c29,color:#533c10;
-    class SHELLY,ZCO,ZS smart;
-```
+**[Interaktive Systemarchitektur – architecture.html](./architecture.html)** · [HTML-Datei herunterladen (Raw)](https://raw.githubusercontent.com/Marcel-Pluntke/home-lab/main/architecture.html)
+
+Die eigenständige HTML-Datei enthält die vollständige Systemtopologie mit farbcodierten Verbindungen, Protokollfiltern, anklickbaren Geräteblöcken, Detailinformationen und Druckansicht. Sie funktioniert lokal im Browser ohne Internetverbindung, externe Bibliotheken oder Build-Schritt. Auf GitHub wird HTML im Dateibetrachter als Quellcode angezeigt; für die gerenderte Ansicht die Raw-Datei speichern und lokal im Browser öffnen.
+
+**Dokumentationskonvention:** Neue bzw. geänderte Flowcharts werden künftig als eigenständige HTML-Dateien mit eingebettetem SVG, CSS und optional JavaScript abgelegt. Markdown-Dokumente verlinken auf die jeweils passende Datei; die HTML-Diagramme werden bei Architekturänderungen mitgepflegt.
 
 Das Diagramm beschreibt die **Zielarchitektur**, nicht einen bereits aufgebauten oder validierten Schaltplan. Bei einem PAC2200 mit RTU statt Ethernet wird das Gerät über den RS485-Bus angebunden. Die Kommunikation zwischen den Geräten ist geplant, nicht notwendigerweise nativ ohne Zusatzhardware verfügbar.
 
